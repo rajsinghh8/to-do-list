@@ -1,48 +1,56 @@
-# Server Logs [Compilation Check — testing_framework: none]
+# Server Logs [Iteration 0]
 
-## Platform
+## Platform - OS + python version
 - OS: linux
-- Java: not available (java not installed)
-- Spring Boot: 3.2.6
+- Python: 3.14.4
 
-## Build Tool
-- Command: mvn compile -q
-- Result: COMPILATION FAILED
+## Database
+- Original URLs : postgresql://db:5432/test_db
+- Resolved URLs : postgresql+asyncpg://generator_user:1234@localhost:5432/gen_45282ad903
+- Env file      : .env_f5132b3f-af6c-42ed-bd8c-bd6bfe860be9
+
+## Start Script - which script was used
+- start.sh (PORT=43839)
 
 ## Files Generated / Modified
-- /pom.xml — OK
-- /src/main/resources/application.properties — OK
-- /src/main/java/com/example/app/AppApplication.java — OK
-- /src/main/java/com/example/app/entity/TodoStatus.java — OK
-- /src/main/java/com/example/app/entity/TodoPriority.java — OK
-- /src/main/java/com/example/app/entity/User.java — OK
-- /src/main/java/com/example/app/entity/Todo.java — OK
-- /src/main/java/com/example/app/dto/RegisterRequest.java — OK
-- /src/main/java/com/example/app/dto/LoginRequest.java — OK
-- /src/main/java/com/example/app/dto/JwtResponse.java — OK
-- /src/main/java/com/example/app/dto/TodoRequest.java — OK
-- /src/main/java/com/example/app/dto/TodoResponse.java — OK
-- /src/main/java/com/example/app/dto/RefreshRequest.java — OK
-- /src/main/java/com/example/app/repository/UserRepository.java — OK
-- /src/main/java/com/example/app/repository/TodoRepository.java — OK
-- /src/main/java/com/example/app/security/JwtUtil.java — OK
-- /src/main/java/com/example/app/security/JwtFilter.java — OK
-- /src/main/java/com/example/app/security/UserDetailsServiceImpl.java — OK
-- /src/main/java/com/example/app/config/CorsConfig.java — OK
-- /src/main/java/com/example/app/config/SecurityConfig.java — OK
-- /src/main/java/com/example/app/websocket/EchoWebSocketHandler.java — OK
-- /src/main/java/com/example/app/websocket/WebSocketConfig.java — OK
-- /src/main/java/com/example/app/service/AuthService.java — OK
-- /src/main/java/com/example/app/service/TodoService.java — OK
-- /src/main/java/com/example/app/controller/AuthController.java — OK
-- /src/main/java/com/example/app/controller/TodoController.java — OK
-- /src/main/resources/data.sql — OK
-- /start.sh — OK
-- /start.bat — OK
-- /Dockerfile — OK
-- /docker-compose.yml — OK
-- /Makefile — OK
-- /README.md — OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/.env_f5132b3f-af6c-42ed-bd8c-bd6bfe860be9 - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/app/__init__.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/app/database.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/app/models.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/app/schemas.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/app/auth.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/app/main.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/app/routers/__init__.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/app/routers/auth.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/app/routers/todos.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/tests/__init__.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/tests/conftest.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/tests/test_auth.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/tests/test_todos.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/tests/utils/__init__.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/tests/utils/factories.py - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/pytest.ini - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/requirements.txt - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/start.sh - OK
+- /home/raj/fast_api_generator_backend/outputs/f5132b3f-af6c-42ed-bd8c-bd6bfe860be9/start.bat - OK
 
-## Result
-COMPILATION FAILED — build tool or JDK not available in environment.
+## API Test Results
+
+| Method | Path | Status | HTTP Code | Notes |
+|---|---|---:|---:|---|
+| GET | /health | PASSED | 200 | Health check OK |
+| POST | /api/v1/auth/register | PASSED | 201 | Register user |
+| POST | /api/v1/auth/login | PASSED | 200 | Login user |
+| GET | /api/v1/auth/me | PASSED | 200 | Current user |
+| POST | /api/v1/todos | PASSED | 201 | Create todo |
+| GET | /api/v1/todos | PASSED | 200 | List todos |
+| GET | /api/v1/todos/{id} | PASSED | 200 | Get todo |
+| PUT | /api/v1/todos/{id} | PASSED | 200 | Update todo |
+| DELETE | /api/v1/todos/{id} | PASSED | 204 | Soft delete |
+
+## Errors Fixed This Iteration
+1. tests/conftest.py -> missing test DB -> auto-create test database before running fixtures.
+2. pytest.ini/tests/conftest.py -> event loop mismatch errors -> set session loop scope and clear tables per test.
+
+## Still Failing
+- None
