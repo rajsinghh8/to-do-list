@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -e
-SERVER_PORT=51445
-mvn package -DskipTests -q
-JAR_FILE=$(ls target/*.jar | head -n 1)
-java -jar "$JAR_FILE" --server.port=$SERVER_PORT
+export PORT=43839
+export PYTHONUNBUFFERED=1
+if [ -f "./requirements.txt" ]; then
+  pip install -r requirements.txt -q
+fi
+uvicorn app.main:app --host 0.0.0.0 --port $PORT

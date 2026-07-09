@@ -1,5 +1,5 @@
 @echo off
-set SERVER_PORT=51445
-mvn package -DskipTests -q
-for %%f in (target\*.jar) do set JAR_FILE=%%f
-java -jar %JAR_FILE% --server.port=%SERVER_PORT%
+set PORT=43839
+set PYTHONUNBUFFERED=1
+if exist requirements.txt pip install -r requirements.txt -q
+uvicorn app.main:app --host 0.0.0.0 --port %PORT%
